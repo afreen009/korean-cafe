@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꽃피는 카페 | Blooming Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating Decorations -->
+    <div class="floating-decor">
+        <span class="flower">🌸</span>
+        <span class="flower">✿</span>
+        <span class="flower">🌷</span>
+        <span class="flower">🍃</span>
+        <span class="flower">🌺</span>
+        <span class="flower">💮</span>
+        <span class="flower">🎀</span>
+        <span class="flower">✨</span>
+        <span class="flower">🦋</span>
+        <span class="flower">🌼</span>
+    </div>
+
+    <!-- Sparkle Effect -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🏠</span>
+            <span class="brand-text">꽃피는 카페</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#burgers">Burgers</a></li>
+            <li><a href="#drinks">Matcha & Tea</a></li>
+            <li><a href="#specials">Specials</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reserve">Reserve</a></li>
+        </ul>
+        <button class="cart-btn" onclick="toggleCart()">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <!-- Hero Section with Big Counter Image -->
+    <section id="home" class="hero">
+        <div class="hero-bg-image">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920" alt="Korean Cafe Counter" class="hero-counter-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content-wrapper">
+            <div class="hero-content">
+                <div class="hero-badge">🌸 Welcome to Seoul's Favorite Cafe</div>
+                <h1 class="hero-title">
+                    <span class="korean">꽃피는 카페</span>
+                    <span class="english">Blooming Cafe</span>
+                </h1>
+                <p class="hero-subtitle">서울의 맛을 느껴보세요 ✨</p>
+                <p class="hero-desc">Experience the taste of Seoul with our Korean-inspired burgers and authentic matcha drinks</p>
+                <div class="hero-buttons">
+                    <a href="#burgers" class="cta-btn">Explore Menu 메뉴</a>
+                    <a href="#" class="cta-btn secondary" onclick="showQuickOrder(); return false;">Quick Order ⚡</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Menu Items</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9★</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Counter Showcase Section -->
+    <section class="counter-showcase">
+        <div class="counter-content">
+            <div class="counter-text">
+                <span class="counter-badge">📍 Our Counter</span>
+                <h2>Order at Our Beautiful Counter</h2>
+                <p class="counter-korean">주문 카운터</p>
+                <p class="counter-desc">Step up to our charming Korean-style counter where our friendly baristas craft each order with love. From handcrafted matcha to sizzling bulgogi burgers, your perfect order awaits!</p>
+                <div class="counter-features">
+                    <div class="counter-feature">
+                        <span>☕</span>
+                        <p>Fresh Brewed Daily</p>
+                    </div>
+                    <div class="counter-feature">
+                        <span>👨‍🍳</span>
+                        <p>Expert Baristas</p>
+                    </div>
+                    <div class="counter-feature">
+                        <span>💝</span>
+                        <p>Made with Love</p>
+                    </div>
+                </div>
+            </div>
+            <div class="counter-images">
+                <div class="counter-img-main">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="Barista at Counter">
+                </div>
+                <div class="counter-img-secondary">
+                    <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400" alt="Coffee Counter">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400" alt="Order Ready">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-header">
+            <span class="section-icon">✨</span>
+            <h2>How It Works</h2>
+            <p class="section-korean">이용 방법</p>
+            <div class="decorative-line"></div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" onclick="scrollToSection('#burgers')">
+                <div class="feature-icon">🍔</div>
+                <h3>Browse Menu</h3>
+                <p class="feature-korean">메뉴 보기</p>
+                <p>Explore our Korean-style burgers and refreshing matcha drinks</p>
+                <span class="feature-action">View Menu →</span>
+            </div>
+            <div class="feature-card" onclick="showAddToCartDemo()">
+                <div class="feature-icon">➕</div>
+                <h3>Add to Cart</h3>
+                <p class="feature-korean">장바구니 추가</p>
+                <p>Click the "Add +" button on any item to add it to your order</p>
+                <span class="feature-action">Try It →</span>
+            </div>
+            <div class="feature-card" onclick="toggleCart()">
+                <div class="feature-icon">🛒</div>
+                <h3>View Cart</h3>
+                <p class="feature-korean">장바구니 보기</p>
+                <p>Review your order, adjust quantities, and checkout</p>
+                <span class="feature-action">Open Cart →</span>
+            </div>
+            <div class="feature-card" onclick="toggleChatbot()">
+                <div class="feature-icon">💬</div>
+                <h3>Chat Assistant</h3>
+                <p class="feature-korean">채팅 도우미</p>
+                <p>Ask our friendly bot about menu, prices, or recommendations</p>
+                <span class="feature-action">Start Chat →</span>
+            </div>
+            <div class="feature-card" onclick="scrollToSection('#gallery')">
+                <div class="feature-icon">📸</div>
+                <h3>View Gallery</h3>
+                <p class="feature-korean">갤러리 보기</p>
+                <p>See our cozy Korean-style cafe atmosphere</p>
+                <span class="feature-action">See Photos →</span>
+            </div>
+            <div class="feature-card" onclick="showQuickOrder()">
+                <div class="feature-icon">⚡</div>
+                <h3>Quick Order</h3>
+                <p class="feature-korean">빠른 주문</p>
+                <p>Try our bestselling combo with one click</p>
+                <span class="feature-action">Order Now →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Tips Banner -->
+    <section class="tips-banner">
+        <div class="tips-content">
+            <div class="tip-item">
+                <span class="tip-icon">💡</span>
+                <p><strong>Pro Tip:</strong> Ask our chatbot "안녕하세요" for Korean greetings!</p>
+            </div>
+            <div class="tip-item">
+                <span class="tip-icon">🌱</span>
+                <p><strong>Vegan?</strong> Try our Tofu Veggie Burger & oat milk matcha!</p>
+            </div>
+            <div class="tip-item">
+                <span class="tip-icon">🔥</span>
+                <p><strong>Spicy lovers:</strong> Go for the Spicy Chicken Burger!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cafe Ambiance Section -->
+    <section class="ambiance">
+        <div class="ambiance-grid">
+            <div class="ambiance-card">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400" alt="Cafe Interior">
+                <div class="card-overlay">
+                    <span>아늑한 공간</span>
+                    <p>Cozy Space</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400" alt="Coffee Art">
+                <div class="card-overlay">
+                    <span>수제 음료</span>
+                    <p>Handcrafted Drinks</p>
+                </div>
+            </div>
+            <div class="ambiance-card">
+                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400" alt="Cafe Corner">
+                <div class="card-overlay">
+                    <span>특별한 순간</span>
+                    <p>Special Moments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Burgers Section -->
+    <section id="burgers" class="menu-section">
+        <div class="section-header">
+            <span class="section-icon">🍔</span>
+            <h2>Korean Style Burgers</h2>
+            <p class="section-korean">한국식 버거</p>
+            <div class="decorative-line"></div>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item" data-name="Bulgogi Burger" data-price="12.99">
+                <div class="item-badge">인기 Popular</div>
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Bulgogi Burger">
+                <div class="item-info">
+                    <h3>Bulgogi Burger</h3>
+                    <p class="item-korean">불고기 버거</p>
+                    <p class="item-desc">Marinated beef with Korean BBQ sauce, kimchi slaw & sesame mayo</p>
+                    <div class="item-footer">
+                        <span class="price">₩12,990</span>
+                        <button class="add-btn" onclick="addToCart('Bulgogi Burger', 12.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Kimchi Cheese Burger" data-price="11.99">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400" alt="Kimchi Cheese Burger">
+                <div class="item-info">
+                    <h3>Kimchi Cheese Burger</h3>
+                    <p class="item-korean">김치 치즈 버거</p>
+                    <p class="item-desc">Aged kimchi, melted mozzarella & gochujang aioli</p>
+                    <div class="item-footer">
+                        <span class="price">₩11,990</span>
+                        <button class="add-btn" onclick="addToCart('Kimchi Cheese Burger', 11.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Spicy Chicken Burger" data-price="10.99">
+                <div class="item-badge hot">매운 Spicy</div>
+                <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400" alt="Spicy Chicken Burger">
+                <div class="item-info">
+                    <h3>Spicy Chicken Burger</h3>
+                    <p class="item-korean">양념치킨 버거</p>
+                    <p class="item-desc">Crispy fried chicken with spicy yangnyeom sauce</p>
+                    <div class="item-footer">
+                        <span class="price">₩10,990</span>
+                        <button class="add-btn" onclick="addToCart('Spicy Chicken Burger', 10.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-name="K-BBQ Double Stack" data-price="15.99">
+                <div class="item-badge">신메뉴 New</div>
+                <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400" alt="K-BBQ Double Stack">
+                <div class="item-info">
+                    <h3>K-BBQ Double Stack</h3>
+                    <p class="item-korean">케이비비큐 더블</p>
+                    <p class="item-desc">Double patty with Korean BBQ glaze & pickled radish</p>
+                    <div class="item-footer">
+                        <span class="price">₩15,990</span>
+                        <button class="add-btn" onclick="addToCart('K-BBQ Double Stack', 15.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Tofu Veggie Burger" data-price="9.99">
+                <div class="item-badge veg">채식 Vegan</div>
+                <img src="https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?w=400" alt="Tofu Veggie Burger">
+                <div class="item-info">
+                    <h3>Tofu Veggie Burger</h3>
+                    <p class="item-korean">두부 야채 버거</p>
+                    <p class="item-desc">Crispy tofu patty with fresh vegetables & doenjang sauce</p>
+                    <div class="item-footer">
+                        <span class="price">₩9,990</span>
+                        <button class="add-btn" onclick="addToCart('Tofu Veggie Burger', 9.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" data-name="Cheese Dakgalbi Burger" data-price="13.99">
+                <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400" alt="Cheese Dakgalbi Burger">
+                <div class="item-info">
+                    <h3>Cheese Dakgalbi Burger</h3>
+                    <p class="item-korean">치즈닭갈비 버거</p>
+                    <p class="item-desc">Spicy chicken with stretchy cheese & rice cake bits</p>
+                    <div class="item-footer">
+                        <span class="price">₩13,990</span>
+                        <button class="add-btn" onclick="addToCart('Cheese Dakgalbi Burger', 13.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matcha & Tea Section -->
+    <section id="drinks" class="menu-section drinks-section">
+        <div class="section-header">
+            <span class="section-icon">🍵</span>
+            <h2>Matcha & Tea</h2>
+            <p class="section-korean">말차 & 티</p>
+            <div class="decorative-line green"></div>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item drink" data-name="Premium Matcha Latte" data-price="6.99">
+                <div class="item-badge best">베스트 Best</div>
+                <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=400" alt="Matcha Latte">
+                <div class="item-info">
+                    <h3>Premium Matcha Latte</h3>
+                    <p class="item-korean">프리미엄 말차 라떼</p>
+                    <p class="item-desc">Ceremonial grade matcha with oat milk foam</p>
+                    <div class="item-footer">
+                        <span class="price">₩6,990</span>
+                        <button class="add-btn" onclick="addToCart('Premium Matcha Latte', 6.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item drink" data-name="Iced Matcha Cream" data-price="7.49">
+                <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400" alt="Iced Matcha">
+                <div class="item-info">
+                    <h3>Iced Matcha Cream</h3>
+                    <p class="item-korean">아이스 말차 크림</p>
+                    <p class="item-desc">Refreshing iced matcha topped with sweet cream</p>
+                    <div class="item-footer">
+                        <span class="price">₩7,490</span>
+                        <button class="add-btn" onclick="addToCart('Iced Matcha Cream', 7.49)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item drink" data-name="Strawberry Matcha" data-price="7.99">
+                <div class="item-badge">인기 Popular</div>
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400" alt="Strawberry Matcha">
+                <div class="item-info">
+                    <h3>Strawberry Matcha</h3>
+                    <p class="item-korean">딸기 말차</p>
+                    <p class="item-desc">Layered strawberry purée with matcha milk</p>
+                    <div class="item-footer">
+                        <span class="price">₩7,990</span>
+                        <button class="add-btn" onclick="addToCart('Strawberry Matcha', 7.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item drink" data-name="Korean Citron Tea" data-price="5.49">
+                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400" alt="Citron Tea">
+                <div class="item-info">
+                    <h3>Korean Citron Tea</h3>
+                    <p class="item-korean">유자차</p>
+                    <p class="item-desc">Traditional yuzu citron with honey & ginger</p>
+                    <div class="item-footer">
+                        <span class="price">₩5,490</span>
+                        <button class="add-btn" onclick="addToCart('Korean Citron Tea', 5.49)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item drink" data-name="Omija Berry Tea" data-price="5.99">
+                <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400" alt="Omija Tea">
+                <div class="item-info">
+                    <h3>Omija Berry Tea</h3>
+                    <p class="item-korean">오미자차</p>
+                    <p class="item-desc">Five-flavor berry tea, sweet & tangy</p>
+                    <div class="item-footer">
+                        <span class="price">₩5,990</span>
+                        <button class="add-btn" onclick="addToCart('Omija Berry Tea', 5.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item drink" data-name="Brown Sugar Boba Matcha" data-price="8.49">
+                <div class="item-badge">신메뉴 New</div>
+                <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?w=400" alt="Boba Matcha">
+                <div class="item-info">
+                    <h3>Brown Sugar Boba Matcha</h3>
+                    <p class="item-korean">흑당 버블 말차</p>
+                    <p class="item-desc">Matcha latte with brown sugar tiger stripes & chewy boba</p>
+                    <div class="item-footer">
+                        <span class="price">₩8,490</span>
+                        <button class="add-btn" onclick="addToCart('Brown Sugar Boba Matcha', 8.49)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item drink" data-name="Lavender Matcha" data-price="7.49">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Lavender Matcha">
+                <div class="item-info">
+                    <h3>Lavender Matcha</h3>
+                    <p class="item-korean">라벤더 말차</p>
+                    <p class="item-desc">Calming lavender infused matcha with vanilla</p>
+                    <div class="item-footer">
+                        <span class="price">₩7,490</span>
+                        <button class="add-btn" onclick="addToCart('Lavender Matcha', 7.49)">Add +</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item drink" data-name="Honey Ginger Tea" data-price="4.99">
+                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400" alt="Ginger Tea">
+                <div class="item-info">
+                    <h3>Honey Ginger Tea</h3>
+                    <p class="item-korean">꿀 생강차</p>
+                    <p class="item-desc">Warming ginger root tea with Korean honey</p>
+                    <div class="item-footer">
+                        <span class="price">₩4,990</span>
+                        <button class="add-btn" onclick="addToCart('Honey Ginger Tea', 4.99)">Add +</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="specials" class="specials-section">
+        <div class="section-header">
+            <span class="section-icon">🎁</span>
+            <h2>Special Offers</h2>
+            <p class="section-korean">특별 혜택</p>
+            <div class="decorative-line gold"></div>
+        </div>
+        <div class="specials-grid">
+            <div class="special-card featured">
+                <div class="special-ribbon">Limited Time!</div>
+                <div class="special-icon">🌸</div>
+                <h3>Spring Blossom Set</h3>
+                <p class="special-korean">봄꽃 세트</p>
+                <p class="special-desc">Strawberry Matcha + Any Burger + Dessert</p>
+                <div class="special-price">
+                    <span class="old-price">₩32,000</span>
+                    <span class="new-price">₩24,990</span>
+                </div>
+                <button class="special-btn" onclick="addSpecialToCart('Spring Blossom Set', 24.99)">Order Now</button>
+            </div>
+            <div class="special-card">
+                <div class="special-icon">☕</div>
+                <h3>Morning Deal</h3>
+                <p class="special-korean">모닝 딜</p>
+                <p class="special-desc">Any drink 30% off before 11AM</p>
+                <div class="special-time">⏰ 9AM - 11AM</div>
+            </div>
+            <div class="special-card">
+                <div class="special-icon">👫</div>
+                <h3>Couple Set</h3>
+                <p class="special-korean">커플 세트</p>
+                <p class="special-desc">2 Burgers + 2 Drinks + Shared Dessert</p>
+                <div class="special-price">
+                    <span class="old-price">₩45,000</span>
+                    <span class="new-price">₩35,990</span>
+                </div>
+                <button class="special-btn" onclick="addSpecialToCart('Couple Set', 35.99)">Order Now</button>
+            </div>
+            <div class="special-card">
+                <div class="special-icon">🎂</div>
+                <h3>Birthday Special</h3>
+                <p class="special-korean">생일 특별</p>
+                <p class="special-desc">Free dessert on your birthday!</p>
+                <div class="special-note">Show ID to redeem 🎉</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <span class="section-icon">💬</span>
+            <h2>What Customers Say</h2>
+            <p class="section-korean">고객 후기</p>
+            <div class="decorative-line"></div>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The best matcha latte I've ever had! The atmosphere is so cozy and the staff is incredibly friendly. 정말 맛있어요!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👩</div>
+                    <div class="author-info">
+                        <span class="author-name">Sarah K.</span>
+                        <span class="author-location">Seoul, Korea</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The Bulgogi Burger is absolutely amazing! Perfect blend of Korean flavors. This is my go-to cafe now. 최고예요!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👨</div>
+                    <div class="author-info">
+                        <span class="author-name">Min-jun L.</span>
+                        <span class="author-location">Busan, Korea</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Such a beautiful cafe! Love the Korean aesthetic and the Brown Sugar Boba Matcha is to die for! 🌸"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👩</div>
+                    <div class="author-info">
+                        <span class="author-name">Emily W.</span>
+                        <span class="author-location">Tokyo, Japan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header">
+            <span class="section-icon">📸</span>
+            <h2>Our Cafe</h2>
+            <p class="section-korean">우리 카페</p>
+            <div class="decorative-line pink"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600" alt="Cafe Interior">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=400" alt="Coffee Making">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=400" alt="Korean Decor">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400" alt="Cafe Corner">
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=400" alt="Cozy Seating">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400" alt="Coffee Art">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reserve" class="reservation-section">
+        <div class="reservation-bg"></div>
+        <div class="reservation-content">
+            <div class="reservation-info">
+                <span class="reserve-badge">📅 Make a Reservation</span>
+                <h2>Reserve Your Table</h2>
+                <p class="reserve-korean">테이블 예약</p>
+                <p class="reserve-desc">Book your spot at our cozy Korean cafe. Perfect for dates, celebrations, or catching up with friends!</p>
+                <div class="reservation-perks">
+                    <div class="perk">
+                        <span>🎁</span>
+                        <p>Free welcome drink</p>
+                    </div>
+                    <div class="perk">
+                        <span>🪑</span>
+                        <p>Guaranteed seating</p>
+                    </div>
+                    <div class="perk">
+                        <span>🎂</span>
+                        <p>Birthday setups available</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reservation-form-container">
+                <form class="reservation-form" id="reservationForm" onsubmit="submitReservation(event)">
+                    <h3>Book Now 예약하기</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name 이름</label>
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone 전화</label>
+                            <input type="tel" placeholder="010-0000-0000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date 날짜</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time 시간</label>
+                            <select required>
+                                <option value="">Select time</option>
+                                <option>9:00 AM</option>
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>12:00 PM</option>
+                                <option>1:00 PM</option>
+                                <option>2:00 PM</option>
+                                <option>3:00 PM</option>
+                                <option>4:00 PM</option>
+                                <option>5:00 PM</option>
+                                <option>6:00 PM</option>
+                                <option>7:00 PM</option>
+                                <option>8:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Guests 인원</label>
+                        <div class="guest-selector">
+                            <button type="button" onclick="updateGuests(-1)">−</button>
+                            <span id="guestCount">2</span>
+                            <button type="button" onclick="updateGuests(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Special Requests 요청사항</label>
+                        <textarea placeholder="Birthday celebration, window seat, etc."></textarea>
+                    </div>
+                    <button type="submit" class="reserve-submit-btn">
+                        Confirm Reservation 예약 확인
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section class="instagram-section">
+        <div class="section-header">
+            <span class="section-icon">📸</span>
+            <h2>Follow Us @bloomingcafe</h2>
+            <p class="section-korean">인스타그램</p>
+        </div>
+        <div class="instagram-grid">
+            <div class="insta-item"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=300" alt="Instagram 1"><div class="insta-overlay">❤️ 2.4k</div></div>
+            <div class="insta-item"><img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=300" alt="Instagram 2"><div class="insta-overlay">❤️ 1.8k</div></div>
+            <div class="insta-item"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=300" alt="Instagram 3"><div class="insta-overlay">❤️ 3.1k</div></div>
+            <div class="insta-item"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=300" alt="Instagram 4"><div class="insta-overlay">❤️ 2.9k</div></div>
+            <div class="insta-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300" alt="Instagram 5"><div class="insta-overlay">❤️ 4.2k</div></div>
+            <div class="insta-item"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=300" alt="Instagram 6"><div class="insta-overlay">❤️ 1.5k</div></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>꽃피는 카페</h3>
+                <p>Blooming Cafe</p>
+            </div>
+            <div class="footer-info">
+                <p>📍 123 Gangnam-daero, Seoul, Korea</p>
+                <p>📞 02-1234-5678</p>
+                <p>⏰ Mon-Sun: 9AM - 10PM</p>
+            </div>
+            <div class="footer-social">
+                <span>🌸</span>
+                <span>✨</span>
+                <span>💮</span>
+            </div>
+        </div>
+        <p class="copyright">© 2024 꽃피는 카페. Made with 💕 in Seoul</p>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order 주문</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty 🛒</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total 합계:</span>
+                <span id="cartTotal">₩0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Place Order 주문하기</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">🐰</div>
+            <div class="chatbot-title">
+                <span>Cafe Assistant</span>
+                <small>카페 도우미</small>
+            </div>
+            <button class="chatbot-close" onclick="toggleChatbot()">−</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="bot-message">
+                <span class="message-avatar">🐰</span>
+                <div class="message-content">
+                    안녕하세요! Welcome to Blooming Cafe! 🌸<br>
+                    How can I help you today? Ask me about our menu, ingredients, or ordering!
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your question..." onkeypress="handleChatKeypress(event)">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()">
+        <span class="chat-icon">💬</span>
+        <span class="chat-label">Chat</span>
+    </button>
+
+    <!-- Order Notification -->
+    <div class="notification" id="notification">
+        <span class="notif-icon">✓</span>
+        <span class="notif-text">Added to cart!</span>
+    </div>
+
+    <!-- Welcome Modal -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="welcome-content">
+            <button class="welcome-close" onclick="closeWelcome()">✕</button>
+            <div class="welcome-header">
+                <span class="welcome-emoji">🌸</span>
+                <h2>환영합니다!</h2>
+                <p>Welcome to Blooming Cafe</p>
+            </div>
+            <div class="welcome-body">
+                <h3>Things you can try:</h3>
+                <ul class="welcome-list">
+                    <li><span>🍔</span> Browse our Korean-style burgers</li>
+                    <li><span>🍵</span> Explore matcha & tea drinks</li>
+                    <li><span>➕</span> Add items to your cart</li>
+                    <li><span>🛒</span> View & edit your order</li>
+                    <li><span>💬</span> Chat with our helpful bot</li>
+                    <li><span>📸</span> See our cozy cafe gallery</li>
+                </ul>
+                <div class="welcome-chat-prompts">
+                    <p>Try asking our chatbot:</p>
+                    <div class="prompt-tags">
+                        <span class="prompt-tag" onclick="askChatbot('What burgers do you have?')">What burgers do you have?</span>
+                        <span class="prompt-tag" onclick="askChatbot('Best matcha recommendation?')">Best matcha?</span>
+                        <span class="prompt-tag" onclick="askChatbot('Do you have vegan options?')">Vegan options?</span>
+                        <span class="prompt-tag" onclick="askChatbot('안녕하세요!')">안녕하세요!</span>
+                    </div>
+                </div>
+            </div>
+            <button class="welcome-btn" onclick="closeWelcome()">
+                Start Exploring! 시작하기 🎉
+            </button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modalOverlay" onclick="closeWelcome()"></div>
+
+    <!-- Quick Order Modal -->
+    <div class="quick-order-modal" id="quickOrderModal">
+        <div class="quick-order-content">
+            <button class="welcome-close" onclick="closeQuickOrder()">✕</button>
+            <div class="welcome-header">
+                <span class="welcome-emoji">⚡</span>
+                <h2>Quick Order</h2>
+                <p>빠른 주문</p>
+            </div>
+            <div class="quick-order-body">
+                <h3>Today's Best Combo:</h3>
+                <div class="combo-items">
+                    <div class="combo-item">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200" alt="Bulgogi Burger">
+                        <span>Bulgogi Burger</span>
+                    </div>
+                    <span class="combo-plus">+</span>
+                    <div class="combo-item">
+                        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=200" alt="Matcha Latte">
+                        <span>Matcha Latte</span>
+                    </div>
+                </div>
+                <div class="combo-price">
+                    <span class="original-price">₩19,980</span>
+                    <span class="combo-discount">₩16,990</span>
+                    <span class="save-badge">Save 15%!</span>
+                </div>
+                <button class="combo-btn" onclick="orderCombo()">
+                    Add Combo to Cart 🛒
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="quick-order-overlay" id="quickOrderOverlay" onclick="closeQuickOrder()"></div>
+
+    <!-- Floating Help Button -->
+    <button class="help-btn" id="helpBtn" onclick="showWelcome()">
+        <span>❓</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
